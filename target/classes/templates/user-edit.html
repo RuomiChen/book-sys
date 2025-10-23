@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>编辑用户</title></head>
+<body>
+<h2 th:text="${user.id} != null ? '编辑用户' : '新增用户'"></h2>
+<form th:action="@{/users/save}" method="post" th:object="${user}">
+  <p>ID：<input th:field="*{id}" /></p>
+  <p>姓名：<input th:field="*{name}" /></p>
+  <p>密码：<input th:field="*{password}" /></p>
+  <p>性别：<input th:field="*{sex}" /></p>
+  <button type="submit">保存</button>
+</form>
+</body>
+</html>

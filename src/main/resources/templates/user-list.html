@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>用户列表</title></head>
+<body>
+<h2>用户列表</h2>
+<a th:href="@{/users/add}">新增用户</a>
+<table border="1">
+  <tr><th>ID</th><th>姓名</th><th>性别</th><th>操作</th></tr>
+  <tr th:each="u : ${users}">
+    <td th:text="${u.id}"></td>
+    <td th:text="${u.name}"></td>
+    <td th:text="${u.sex}"></td>
+    <td><a th:href="@{|/users/edit/${u.id}|}">编辑</a></td>
+  </tr>
+</table>
+</body>
+</html>

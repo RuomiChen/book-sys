@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>编辑管理员</title></head>
+<body>
+<h2 th:text="${admin.id} != null ? '编辑管理员' : '新增管理员'"></h2>
+<form th:action="@{/admins/save}" method="post" th:object="${admin}">
+  <p>ID：<input th:field="*{id}" /></p>
+  <p>姓名：<input th:field="*{name}" /></p>
+  <p>密码：<input th:field="*{password}" /></p>
+  <p>性别：<input th:field="*{sex}" /></p>
+  <button type="submit">保存</button>
+</form>
+</body>
+</html>
